@@ -1,112 +1,13 @@
 <!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MOAMEDIA는 모바일 앱과 디지털 서비스를 만들며 Hovercat 번역 서비스를 준비하고 있습니다.">
-  <meta name="theme-color" content="#10131d">
-  <title>MOAMEDIA | 앱 개발과 디지털 서비스</title>
-  <style>
-    :root { color-scheme:dark; --bg:#10131d; --panel:#191e2b; --ink:#f5f6fb; --muted:#a7aec0; --line:#2c3445; --accent:#8d7cff; --teal:#5dd6d0; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:radial-gradient(ellipse at 76% 4%,#29234c 0,transparent 34rem),var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Noto Sans KR",sans-serif; }
-    a { color:inherit; }
-    .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
-    .brand { color:var(--ink); font-size:20px; font-weight:800; letter-spacing:-.045em; text-decoration:none; }
-    .brand span { color:var(--teal); }
-    nav { display:flex; gap:24px; }
-    nav { flex-wrap:wrap; justify-content:flex-end; }
-    nav a { color:var(--muted); font-size:14px; text-decoration:none; }
-    .language-links { white-space:nowrap; }
-    .language-links a { margin-left:7px; }
-    .language-links a[aria-current="page"] { color:var(--teal); font-weight:750; }
-    nav a:hover, footer a:hover { color:var(--ink); }
-    .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:54px; padding:84px 0 96px; }
-    .eyebrow { color:var(--teal); font-size:13px; font-weight:750; letter-spacing:.15em; }
-    h1 { max-width:690px; margin:15px 0 20px; font-size:clamp(42px,6vw,70px); line-height:1.12; letter-spacing:-.06em; }
-    .hero p { max-width:570px; margin:0; color:var(--muted); font-size:18px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border:1px solid var(--line); border-radius:13px; color:var(--ink); font-weight:700; text-decoration:none; }
-    .button.primary { border-color:transparent; background:linear-gradient(110deg,#806cff,#4b7bff); }
-    .orbit { position:relative; display:grid; place-items:center; min-height:360px; }
-    .orbit:before,.orbit:after { position:absolute; content:""; border:1px solid #48436b; border-radius:50%; }
-    .orbit:before { width:330px; height:330px; }
-    .orbit:after { width:250px; height:250px; border-color:#314956; }
-    .orbit-core { z-index:1; display:grid; place-items:center; width:156px; height:156px; border:1px solid #6259a1; border-radius:44px; background:linear-gradient(145deg,#282847,#171d2a); box-shadow:0 24px 90px #6758ff2c; color:var(--teal); font-size:52px; font-weight:850; letter-spacing:-.1em; }
-    .orbit-label { position:absolute; z-index:2; padding:9px 13px; border:1px solid var(--line); border-radius:12px; background:#171b27; color:#d9dbea; font-size:13px; box-shadow:0 10px 25px #06070b88; }
-    .label-tools { top:45px; left:10px; } .label-apps { top:105px; right:0; } .label-games { bottom:48px; left:25px; }
-    section { padding:58px 0; border-top:1px solid var(--line); }
-    h2 { margin:0 0 10px; font-size:clamp(27px,4vw,38px); letter-spacing:-.045em; }
-    .section-intro { margin:0 0 28px; color:var(--muted); }
-    .pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
-    .pillar { min-height:190px; padding:24px; border:1px solid var(--line); border-radius:18px; background:#191e2bbd; }
-    .pillar .num { color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.14em; }
-    .pillar h3 { margin:18px 0 7px; font-size:19px; }
-    .pillar p { margin:0; color:var(--muted); font-size:14px; }
-    .products { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .product { display:flex; flex-direction:column; min-height:330px; overflow:hidden; border:1px solid var(--line); border-radius:20px; background:var(--panel); }
-    .product-copy { padding:26px; }
-    .product-tag { color:var(--teal); font-size:12px; font-weight:750; letter-spacing:.12em; }
-    .product h3 { margin:9px 0 8px; font-size:25px; letter-spacing:-.04em; }
-    .product p { margin:0; color:var(--muted); }
-    .product img { display:block; width:100%; height:215px; margin-top:auto; object-fit:cover; object-position:top; }
-    .product.placeholder { justify-content:space-between; background:linear-gradient(140deg,#1c2030,#171a25); }
-    .game-art { display:grid; place-items:center; min-height:160px; margin:0 26px 26px; border:1px dashed #485065; border-radius:16px; color:#8c94a8; font-size:14px; }
-    .company-note { display:grid; grid-template-columns:.8fr 1.2fr; gap:28px; align-items:start; padding:26px; border:1px solid var(--line); border-radius:20px; background:#191e2bbd; }
-    .company-note p { margin:0; color:var(--muted); }
-    .contact { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
-    .contact p { margin:3px 0 0; color:var(--muted); font-size:14px; }
-    footer { display:flex; justify-content:space-between; gap:18px; padding:30px 0 48px; color:var(--muted); font-size:13px; }
-    footer a { margin-left:18px; text-decoration:none; }
-    @media(max-width:760px) { .hero { grid-template-columns:1fr; gap:22px; padding:54px 0 68px; } .orbit { min-height:290px; } .orbit:before { width:270px; height:270px; } .orbit:after { width:205px; height:205px; } .orbit-core { width:128px; height:128px; border-radius:36px; } .pillars,.products { grid-template-columns:1fr; } .pillar { min-height:0; } .company-note { grid-template-columns:1fr; gap:12px; } .contact { align-items:flex-start; flex-direction:column; } }
-    @media(max-width:440px) { .wrap { width:calc(100% - 30px); } header { align-items:flex-start; } nav { gap:13px; } nav a { font-size:12px; } .label-tools { left:0; } .label-apps { right:0; } .label-games { left:6px; } footer { flex-direction:column; } footer a { margin:0 14px 0 0; } }
-  </style>
-<link rel="stylesheet" href="assets/language.css"></head>
-<body data-language-home data-site-base="./">
-  <div class="wrap">
-    <header>
-      <a class="brand" href="./">모아<span>미디어</span></a>
-      <nav aria-label="주 메뉴"><a href="#about">회사 소개</a><a href="#products">만드는 것</a><a href="#contact">문의</a><span class="language-links" aria-label="언어 선택"><a data-locale="ko" href="./" lang="ko" aria-current="page">KO</a><a data-locale="en" href="en/" lang="en">EN</a><a data-locale="ja" href="ja/" lang="ja">日本語</a><a data-locale="es" href="es/" lang="es">ES</a></span></nav>
-    </header>
-    <main>
-      <section class="hero" style="border:0;padding-top:38px">
-        <div>
-          <div class="eyebrow">MOA MEDIA · DIGITAL PRODUCTS</div>
-          <h1>앱을 개발하고<br>디지털 서비스를 만듭니다.</h1>
-          <p>MOAMEDIA는 모바일 앱과 디지털 서비스를 만듭니다. 현재 메신저에서 문장 작성과 복사한 텍스트 번역을 돕는 Hovercat을 준비하고 있습니다.</p>
-          <div class="hero-actions"><a class="button primary" href="#hovercat">Hovercat 알아보기</a><a class="button" href="#about">모아미디어 소개</a></div>
-        </div>
-        <div class="orbit" aria-hidden="true"><span class="orbit-label label-tools">디지털 서비스</span><span class="orbit-label label-apps">모바일 앱</span><span class="orbit-label label-games">앱 개발</span><div class="orbit-core">MOA</div></div>
-      </section>
-      <section id="about">
-        <h2>MOAMEDIA가 하는 일</h2>
-        <p class="section-intro">앱 개발과 디지털 서비스 운영을 통해 일상에서 쓰이는 도구를 제공합니다.</p>
-        <div class="pillars">
-          <article class="pillar"><div class="num">01 / TOOLS</div><h3>생활 속 디지털 도구</h3><p>반복되는 작업을 더 간단하게 해주는 모바일 도구를 만듭니다.</p></article>
-          <article class="pillar"><div class="num">02 / MOBILE</div><h3>사용하기 쉬운 앱</h3><p>핵심 기능을 이해하기 쉽고, 손쉽게 쓸 수 있는 앱 경험을 설계합니다.</p></article>
-            <article class="pillar"><div class="num">03 / SERVICES</div><h3>디지털 서비스</h3><p>이용자의 필요에 맞춘 서비스를 개발하고 운영합니다.</p></article>
-        </div>
-      </section>
-      <section id="products">
-        <h2>프로젝트</h2>
-        <p class="section-intro">현재 준비 중인 제품을 소개합니다.</p>
-        <div class="products">
-          <article class="product placeholder" id="hovercat">
-            <div class="product-copy"><div class="product-tag">MOBILE TRANSLATION · IN DEVELOPMENT</div><h3>Hovercat</h3><p>메신저에서 작성 중인 문장을 원하는 언어로 번역하고, 입력창에 텍스트가 없을 때는 복사한 문장을 기기 언어에 맞춰 번역해 보여주는 모바일 번역 서비스입니다. 사용 중인 앱과 키보드 흐름을 유지하며 번역하도록 준비하고 있습니다.</p></div>
-            <div class="product-copy" style="padding-top:0"><span class="button">서비스 준비 중</span></div>
-          </article>
-        </div>
-      </section>
-      <section id="contact">
-          <div class="contact"><div><strong>MOAMEDIA에 문의하기</strong><p>회사 및 Hovercat 관련 문의는 이메일로 보내 주세요.</p></div><a class="button" href="mailto:imoamedia@gmail.com">imoamedia@gmail.com</a></div>
-      </section>
-    </main>
-    <footer><span>© 모아미디어</span><span><a href="privacy/">개인정보처리방침</a></span></footer>
-  </div>
-  <script src="assets/language.js" defer></script>
-</body>
-</html>
-
-
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="메신저를 벗어나지 않고 필요한 앱에서 바로 번역하는 Android 앱, HoverCat. 정식 출시 2026년 12월 20일."><meta name="theme-color" content="#10131d"><title>HoverCat | 메신저 대화 중에도, 번역은 간편하게</title><link rel="stylesheet" href="assets/hovercat.css"><link rel="stylesheet" href="assets/language.css"></head>
+<body data-language-home data-site-base="./"><div class="wrap">
+<header><a class="brand" href="./">Hover<span>Cat</span></a><nav aria-label="주 메뉴"><a href="#features">주요 장점</a><a href="#how-it-works">사용 방법</a><a href="#launch">출시 일정</a><a href="#contact">문의</a><span class="language-links" aria-label="언어 선택"><a data-locale="ko" href="./" lang="ko" aria-current="page">KO</a><a data-locale="en" href="en/" lang="en">EN</a><a data-locale="ja" href="ja/" lang="ja">日本語</a><a data-locale="es" href="es/" lang="es">ES</a></span></nav></header>
+<main>
+<section class="hero" style="border:0"><div><span class="badge">ANDROID · 정식 출시 2026.12.20</span><h1>메신저 대화 중에도,<br>번역은 간편하게</h1><p>HoverCat은 자주 사용하는 메신저에서 번역을 돕는 Android 앱입니다. 번역 패널을 사용할 앱과 언어를 직접 설정하고, 대화 흐름을 유지하면서 번역 결과를 확인해 작성 중인 메시지에 적용할 수 있습니다.</p><div class="actions"><a class="button" href="#launch">12월 20일 Google Play 출시</a><a class="button secondary" href="#how-it-works">사용 방법 보기</a></div></div><div class="hero-art"><img src="assets/hovercat-translate-2.jpg" alt="메신저 화면 위 HoverCat 번역 패널에서 번역 결과를 확인하는 모습"></div></section>
+<section class="section" id="features"><h2>대화 흐름을 이어가는 번역</h2><p class="intro">필요한 앱과 언어를 먼저 설정하면, 메신저 화면을 유지한 채 번역을 사용할 수 있습니다.</p><div class="cards"><article class="card"><div class="num">01 · APP</div><h3>필요한 앱에서 사용</h3><p>번역 패널을 표시할 메신저를 직접 선택하세요. LINE, Messenger, Telegram, WhatsApp, 카카오톡 등이 예시 화면에 포함되어 있습니다.</p></article><article class="card"><div class="num">02 · LANGUAGE</div><h3>원하는 언어 설정</h3><p>번역 팝업에 표시할 언어를 최대 8개까지 선택하고, 입력창 번역에 사용할 언어를 설정할 수 있습니다.</p></article><article class="card"><div class="num">03 · IN CONTEXT</div><h3>확인한 뒤 메시지에 적용</h3><p>번역 결과를 HoverCat 패널에서 확인하고, 원할 때 작성 중인 문장에 적용해 대화 흐름을 이어가세요.</p></article></div></section>
+<section class="section" id="how-it-works"><h2>처음 설정부터 번역까지</h2><p class="intro">화면 순서대로 따라 하면 HoverCat을 사용할 준비가 됩니다.</p><div class="setup-grid"><figure class="shot"><img src="assets/hovercat-setup.jpg" alt="HoverCat 사용에 필요한 Android 권한 설정 안내 화면"><figcaption><strong>1. 권한 설정</strong>다른 앱 위에 표시와 접근성 서비스를 Android 설정에서 직접 허용합니다.</figcaption></figure><figure class="shot"><img src="assets/hovercat-apps.jpg" alt="번역 패널을 표시할 메신저 앱을 선택하는 화면"><figcaption><strong>2. 사용할 앱 선택</strong>HoverCat 번역 패널을 표시할 앱을 선택합니다.</figcaption></figure><figure class="shot"><img src="assets/hovercat-languages.jpg" alt="팝업 표시 언어와 입력창 번역 언어를 선택하는 화면"><figcaption><strong>3. 번역 언어 설정</strong>팝업 언어와 입력창 번역 언어를 정합니다.</figcaption></figure></div></section>
+<section class="section"><h2>메시지 작성 중 번역하는 순서</h2><p class="intro">문장을 입력하고, 번역 결과를 확인한 뒤, 원하는 경우 입력창에 적용합니다.</p><div class="flow-grid"><figure><img src="assets/hovercat-translate-1.jpg" alt="메신저 입력창에 한국어 메시지를 작성한 화면"><figcaption>번역할 메시지를 입력합니다.</figcaption></figure><figure><img src="assets/hovercat-translate-2.jpg" alt="HoverCat 패널에서 영어 번역 결과를 확인하는 화면"><figcaption>HoverCat 패널에서 번역 결과를 확인합니다.</figcaption></figure><figure><img src="assets/hovercat-translate-3.jpg" alt="확인한 영어 번역문이 메신저 입력창에 적용된 화면"><figcaption>확인한 번역문을 입력창에 적용합니다.</figcaption></figure></div></section>
+<section class="section" id="launch"><div class="launch"><div><div class="eyebrow">OFFICIAL LAUNCH</div><h2>HoverCat 정식 출시</h2><p>Google Play에서 만나요.</p></div><div class="launch-date">2026.12.20</div></div></section>
+<section class="section" id="contact"><div class="contact"><div><h2>문의하기</h2><p>HoverCat 및 서비스 관련 문의를 보내 주세요.</p></div><a href="mailto:imoamedia@gmail.com">imoamedia@gmail.com</a></div></section>
+</main><footer><span>© MOAMEDIA · HoverCat</span><a href="mailto:imoamedia@gmail.com">문의: imoamedia@gmail.com</a></footer></div><script src="assets/language.js" defer></script></body></html>

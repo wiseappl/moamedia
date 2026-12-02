@@ -1,32 +1,34 @@
-# MOAMEDIA website
+# HoverCat website
 
-GitHub Pages site for the MOAMEDIA company introduction and product information. The public company pages currently feature Hovercat.
+Multilingual product landing page for HoverCat, an Android translation helper for messaging apps.
 
-## Page map
+## Public pages
 
-| Language | Company page | Privacy policy |
-| --- | --- | --- |
-| 한국어 | `/` | `/clearclip/privacy/` |
-| English | `/en/` | `/clearclip/privacy/en/` |
-| 日本語 | `/ja/` | `/clearclip/privacy/ja/` |
-| Español | `/es/` | `/clearclip/privacy/es/` |
+| Language | Page |
+| --- | --- |
+| 한국어 | `/` |
+| English | `/en/` |
+| 日本語 | `/ja/` |
+| Español | `/es/` |
 
-The company pages use the browser's preferred language when it is Korean, English, Japanese, or Spanish. Visitors can switch languages from the page menu; their manual choice is remembered in the browser.
+The root page follows a saved language choice or the browser language. Visitors can switch language from the page menu.
 
-## Product presentation
+## Product page content
 
-- The company pages introduce Hovercat in four languages.
-- Hovercat is described as an upcoming mobile translation service: text in a messaging input can be translated into a user-selected language; when the input is empty, copied text can be translated into the device language and shown separately.
-- This is a product concept under preparation. Do not present these features as released or verified app behavior.
-- ClearClip product promotion has been removed from company pages. The existing ClearClip pages and policy URLs remain directly available so existing app-store and privacy-policy links continue to work.
+- Official launch date: 2026-12-20.
+- Select messaging apps where the translation panel appears.
+- Select up to eight popup display languages and a message-input translation language.
+- Follow Android settings guidance for overlay and Accessibility permissions.
+- The three translation screenshots show writing, reviewing, and applying a translated message.
+- Credit rewards, referral amounts, VIP benefits, and subscription prices are omitted until the live app/server configuration and store listing are confirmed.
+- The Google Play download destination and HoverCat privacy policy still need to be added when available.
 
-## Updating pages
+## Images and styling
 
-- Edit `index.html`, `en/index.html`, `ja/index.html`, and `es/index.html` for company-page content.
-- Keep the four privacy policies aligned with the released app, ad SDK behavior, and Play Console Data safety declaration.
-- Shared images and styling live in `assets/`. `assets/language.js` handles browser-language routing and remembers a visitor's manual language choice.
+- HoverCat screenshots are cropped versions in `assets/hovercat-*.jpg`; the status and navigation bars are removed.
+- `assets/hovercat.css` styles the product pages; `assets/language.js` manages language selection and browser-language routing.
 - Public contact: `imoamedia@gmail.com`.
 
-## GitHub Pages
+## Publishing
 
-Publish from the `main` branch and `/(root)` folder. The default GitHub Pages address is `https://wiseappl.github.io/moamedia/`. A custom domain, if configured in Settings → Pages, points to the same multilingual site.
+GitHub Pages publishes the `main` branch root at `https://imoamedia.com/`.
