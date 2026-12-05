@@ -1,34 +1,18 @@
-# HoverCat website
+# MOAMEDIA website
 
-Multilingual product landing page for HoverCat, an Android translation helper for messaging apps.
+MOAMEDIA's multilingual company website and the HoverCat Android product landing page.
 
 ## Public pages
 
-| Language | Page |
-| --- | --- |
-| 한국어 | `/` |
-| English | `/en/` |
-| 日本語 | `/ja/` |
-| Español | `/es/` |
+| Language | MOAMEDIA | HoverCat |
+| --- | --- | --- |
+| 한국어 | `/` | `/hovercat/` |
+| English | `/en/` | `/hovercat/en/` |
+| 日本語 | `/ja/` | `/hovercat/ja/` |
+| Español | `/es/` | `/hovercat/es/` |
 
-The root page follows a saved language choice or the browser language. Visitors can switch language from the page menu.
+The company homepage introduces MOAMEDIA and its products. HoverCat's detailed launch page has setup guidance, app screenshots, the translation sequence, and its planned 2026-12-20 launch date. ClearClip is not promoted on the company homepage; its existing app and privacy-policy URLs remain available.
 
-## Product page content
-
-- Official launch date: 2026-12-20.
-- Select messaging apps where the translation panel appears.
-- Select up to eight popup display languages and a message-input translation language.
-- Follow Android settings guidance for overlay and Accessibility permissions.
-- The three translation screenshots show writing, reviewing, and applying a translated message.
-- Credit rewards, referral amounts, VIP benefits, and subscription prices are omitted until the live app/server configuration and store listing are confirmed.
-- The Google Play download destination and HoverCat privacy policy still need to be added when available.
-
-## Images and styling
-
-- HoverCat screenshots are cropped versions in `assets/hovercat-*.jpg`; the status and navigation bars are removed.
-- `assets/hovercat.css` styles the product pages; `assets/language.js` manages language selection and browser-language routing.
-- Public contact: `imoamedia@gmail.com`.
-
-## Publishing
+Shared styles and assets live in `assets/`. Public contact: `imoamedia@gmail.com`.
 
 GitHub Pages publishes the `main` branch root at `https://imoamedia.com/`.
