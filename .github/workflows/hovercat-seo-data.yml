@@ -1,0 +1,52 @@
+name: HoverCat daily SEO data
+
+on:
+  schedule:
+    # 09:00 Asia/Seoul (UTC+9)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  fetch-google-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud with GitHub OIDC
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly
+
+      - name: Fetch first-party Search Console and web GA4 data
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          HOVERCAT_GA4_PROPERTY_ID: ${{ vars.HOVERCAT_GA4_PROPERTY_ID }}
+        run: node ./hovercat-seo-direct/google-data.mjs > hovercat-seo-data.json
+
+      - name: Render Korean metrics summary
+        run: node ./hovercat-seo-direct/render-report.mjs hovercat-seo-data.json hovercat-seo-report.md
+
+      - name: Upload daily report data
+        uses: actions/upload-artifact@v4
+        with:
+          name: hovercat-seo-data-${{ github.run_id }}
+          path: |
+            hovercat-seo-data.json
+            hovercat-seo-report.md
+          if-no-files-found: error
+          retention-days: 30
