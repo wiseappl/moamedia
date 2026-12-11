@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MOAMEDIA는 모바일 앱과 디지털 서비스를 만들며 HoverCat 번역 서비스를 준비하고 있습니다.">
-  <meta name="theme-color" content="#10131d">
+  <meta name="theme-color" content="#f4f6f2">
   <title>MOAMEDIA | 앱 개발과 디지털 서비스</title>
   <style>
-    :root { color-scheme:dark; --bg:#10131d; --panel:#191e2b; --ink:#f5f6fb; --muted:#a7aec0; --line:#2c3445; --accent:#8d7cff; --teal:#5dd6d0; }
+    :root { color-scheme:light; --bg:#f4f6f2; --panel:#fff; --ink:#17251f; --muted:#57665f; --line:#d9e1db; --accent:#17664f; --teal:#17664f; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:radial-gradient(ellipse at 76% 4%,#29234c 0,transparent 34rem),var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Noto Sans KR",sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 system-ui,-apple-system,"Noto Sans KR",sans-serif; }
     a { color:inherit; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
     .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
     header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
     .brand { color:var(--ink); font-size:20px; font-weight:800; letter-spacing:-.045em; text-decoration:none; }
@@ -24,44 +25,43 @@
     .language-links a[aria-current="page"] { color:var(--teal); font-weight:750; }
     nav a:hover, footer a:hover { color:var(--ink); }
     .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:54px; padding:84px 0 96px; }
-    .eyebrow { color:var(--teal); font-size:13px; font-weight:750; letter-spacing:.15em; }
+    .eyebrow { color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.13em; }
     h1 { max-width:690px; margin:15px 0 20px; font-size:clamp(42px,6vw,70px); line-height:1.12; letter-spacing:-.06em; }
     .hero p { max-width:570px; margin:0; color:var(--muted); font-size:18px; }
     .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border:1px solid var(--line); border-radius:13px; color:var(--ink); font-weight:700; text-decoration:none; }
-    .button.primary { border-color:transparent; background:linear-gradient(110deg,#806cff,#4b7bff); }
-    .orbit { position:relative; display:grid; place-items:center; min-height:360px; }
-    .orbit:before,.orbit:after { position:absolute; content:""; border:1px solid #48436b; border-radius:50%; }
-    .orbit:before { width:330px; height:330px; }
-    .orbit:after { width:250px; height:250px; border-color:#314956; }
-    .orbit-core { z-index:1; display:grid; place-items:center; width:156px; height:156px; border:1px solid #6259a1; border-radius:44px; background:linear-gradient(145deg,#282847,#171d2a); box-shadow:0 24px 90px #6758ff2c; color:var(--teal); font-size:52px; font-weight:850; letter-spacing:-.1em; }
-    .orbit-label { position:absolute; z-index:2; padding:9px 13px; border:1px solid var(--line); border-radius:12px; background:#171b27; color:#d9dbea; font-size:13px; box-shadow:0 10px 25px #06070b88; }
-    .label-tools { top:45px; left:10px; } .label-apps { top:105px; right:0; } .label-games { bottom:48px; left:25px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border:1px solid var(--line); border-radius:8px; color:var(--ink); font-weight:750; text-decoration:none; transition:background .18s ease,transform .18s ease; }
+    .button:hover { transform:translateY(-1px); }
+    .button.primary { border-color:var(--accent); background:var(--accent); color:#fff; }
+    .home-product-visual { position:relative; display:flex; justify-content:center; align-items:center; min-height:420px; }
+    .home-product-visual:before { position:absolute; width:min(410px,90%); aspect-ratio:1; border-radius:48% 52% 44% 56%; background:#deebe2; content:""; }
+    .home-product-visual img { position:relative; display:block; width:min(230px,58%); max-height:450px; object-fit:contain; border:6px solid #17211e; border-radius:27px; box-shadow:0 25px 65px #17251f25; }
     section { padding:58px 0; border-top:1px solid var(--line); }
     h2 { margin:0 0 10px; font-size:clamp(27px,4vw,38px); letter-spacing:-.045em; }
     .section-intro { margin:0 0 28px; color:var(--muted); }
     .pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
-    .pillar { min-height:190px; padding:24px; border:1px solid var(--line); border-radius:18px; background:#191e2bbd; }
+    .pillar { min-height:190px; padding:24px; border:1px solid var(--line); border-radius:12px; background:#fff; }
     .pillar .num { color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.14em; }
     .pillar h3 { margin:18px 0 7px; font-size:19px; }
     .pillar p { margin:0; color:var(--muted); font-size:14px; }
     .products { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .product { display:flex; flex-direction:column; min-height:330px; overflow:hidden; border:1px solid var(--line); border-radius:20px; background:var(--panel); }
+    .product { display:grid; grid-template-columns:1fr 250px; min-height:300px; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
     .product-copy { padding:26px; }
     .product-tag { color:var(--teal); font-size:12px; font-weight:750; letter-spacing:.12em; }
     .product h3 { margin:9px 0 8px; font-size:25px; letter-spacing:-.04em; }
     .product p { margin:0; color:var(--muted); }
     .product img { display:block; width:100%; height:215px; margin-top:auto; object-fit:cover; object-position:top; }
-    .product.placeholder { justify-content:space-between; background:linear-gradient(140deg,#1c2030,#171a25); }
+    .product.placeholder { justify-content:space-between; background:#fff; }
+    .product-preview { display:grid; place-items:center; overflow:hidden; background:#e9efea; }
+    .product-preview img { display:block; width:145px; height:auto; max-height:245px; object-fit:contain; border:4px solid #17211e; border-radius:18px; box-shadow:0 16px 35px #17251f22; }
     .game-art { display:grid; place-items:center; min-height:160px; margin:0 26px 26px; border:1px dashed #485065; border-radius:16px; color:#8c94a8; font-size:14px; }
-    .company-note { display:grid; grid-template-columns:.8fr 1.2fr; gap:28px; align-items:start; padding:26px; border:1px solid var(--line); border-radius:20px; background:#191e2bbd; }
+    .company-note { display:grid; grid-template-columns:.8fr 1.2fr; gap:28px; align-items:start; padding:26px; border:1px solid var(--line); border-radius:12px; background:#fff; }
     .company-note p { margin:0; color:var(--muted); }
-    .contact { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
+    .contact { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 24px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
     .contact p { margin:3px 0 0; color:var(--muted); font-size:14px; }
     footer { display:flex; justify-content:space-between; gap:18px; padding:30px 0 48px; color:var(--muted); font-size:13px; }
     footer a { margin-left:18px; text-decoration:none; }
-    @media(max-width:760px) { .hero { grid-template-columns:1fr; gap:22px; padding:54px 0 68px; } .orbit { min-height:290px; } .orbit:before { width:270px; height:270px; } .orbit:after { width:205px; height:205px; } .orbit-core { width:128px; height:128px; border-radius:36px; } .pillars,.products { grid-template-columns:1fr; } .pillar { min-height:0; } .company-note { grid-template-columns:1fr; gap:12px; } .contact { align-items:flex-start; flex-direction:column; } }
-    @media(max-width:440px) { .wrap { width:calc(100% - 30px); } header { align-items:flex-start; } nav { gap:13px; } nav a { font-size:12px; } .label-tools { left:0; } .label-apps { right:0; } .label-games { left:6px; } footer { flex-direction:column; } footer a { margin:0 14px 0 0; } }
+    @media(max-width:760px) { .hero { grid-template-columns:1fr; gap:22px; padding:54px 0 68px; } .home-product-visual { min-height:320px; } .home-product-visual:before { width:270px; } .pillars,.products { grid-template-columns:1fr; } .product { grid-template-columns:1fr 180px; } .pillar { min-height:0; } .company-note { grid-template-columns:1fr; gap:12px; } .contact { align-items:flex-start; flex-direction:column; } }
+    @media(max-width:440px) { .wrap { width:calc(100% - 30px); } header { align-items:flex-start; } nav { gap:13px; } nav a { font-size:12px; } .home-product-visual img { width:min(190px,63%); } .product { grid-template-columns:1fr; } .product-preview { min-height:230px; order:-1; } .product-preview img { width:100px; max-height:205px; } footer { flex-direction:column; } footer a { margin:0 14px 0 0; } }
   </style>
 <link rel="stylesheet" href="assets/language.css"></head>
 <body data-language-home data-site-base="./">
@@ -73,16 +73,16 @@
     <main>
       <section class="hero" style="border:0;padding-top:38px">
         <div>
-          <div class="eyebrow">MOA MEDIA · DIGITAL PRODUCTS</div>
-          <h1>앱을 개발하고<br>디지털 서비스를 만듭니다.</h1>
-          <p>MOAMEDIA는 모바일 앱과 디지털 서비스를 만듭니다. 현재 메신저에서 문장 작성과 복사한 텍스트 번역을 돕는 HoverCat을 준비하고 있습니다.</p>
+          <div class="eyebrow">MOAMEDIA · MOBILE APPS &amp; DIGITAL SERVICES</div>
+          <h1>일상의 작은 불편을<br>덜어주는 앱을 만듭니다.</h1>
+          <p>MOAMEDIA는 모바일 앱과 디지털 서비스를 개발합니다. 현재는 메신저에서 번역을 확인하고 메시지에 적용할 수 있는 HoverCat을 출시 준비 중입니다.</p>
           <div class="hero-actions"><a class="button primary" href="hovercat/">HoverCat 알아보기</a><a class="button" href="#about">모아미디어 소개</a></div>
         </div>
-        <div class="orbit" aria-hidden="true"><span class="orbit-label label-tools">디지털 서비스</span><span class="orbit-label label-apps">모바일 앱</span><span class="orbit-label label-games">앱 개발</span><div class="orbit-core">MOA</div></div>
+        <div class="home-product-visual"><img src="assets/hovercat-translate-2.jpg" alt="메신저에서 HoverCat 번역 결과를 확인하는 화면"></div>
       </section>
       <section id="about">
-        <h2>MOAMEDIA가 하는 일</h2>
-        <p class="section-intro">앱 개발과 디지털 서비스 운영을 통해 일상에서 쓰이는 도구를 제공합니다.</p>
+        <h2>필요한 일을 더 간단하게</h2>
+        <p class="section-intro">모바일 앱과 디지털 서비스로 반복되는 일과 작은 불편을 덜어냅니다.</p>
         <div class="pillars">
           <article class="pillar"><div class="num">01 / TOOLS</div><h3>생활 속 디지털 도구</h3><p>반복되는 작업을 더 간단하게 해주는 모바일 도구를 만듭니다.</p></article>
           <article class="pillar"><div class="num">02 / MOBILE</div><h3>사용하기 쉬운 앱</h3><p>핵심 기능을 이해하기 쉽고, 손쉽게 쓸 수 있는 앱 경험을 설계합니다.</p></article>
@@ -94,8 +94,8 @@
         <p class="section-intro">현재 준비 중인 제품을 소개합니다.</p>
         <div class="products">
           <article class="product placeholder" id="hovercat">
-            <div class="product-copy"><div class="product-tag">MOBILE TRANSLATION · IN DEVELOPMENT</div><h3>HoverCat</h3><p>메신저에서 작성 중인 문장을 원하는 언어로 번역하고, 입력창에 텍스트가 없을 때는 복사한 문장을 기기 언어에 맞춰 번역해 보여주는 모바일 번역 서비스입니다. 사용 중인 앱과 키보드 흐름을 유지하며 번역하도록 준비하고 있습니다.</p></div>
-            <div class="product-copy" style="padding-top:0"><a class="button primary" href="hovercat/">HoverCat 제품 소개 <span aria-hidden="true">&nbsp;→</span></a></div>
+            <div class="product-copy"><div class="product-tag">ANDROID · 출시 준비 중</div><h3>HoverCat</h3><p>메신저를 나가지 않고 번역 결과를 확인한 뒤, 원하는 문장을 입력창에 적용하세요. 메시지를 보내기 전에 직접 검토할 수 있습니다.</p><div class="hero-actions"><a class="button primary" href="hovercat/">HoverCat 자세히 보기 <span aria-hidden="true">&nbsp;→</span></a></div></div>
+            <div class="product-preview"><img src="assets/hovercat-translate-2.jpg" alt="HoverCat 패널에서 번역한 메시지를 확인하는 모습"></div>
           </article>
         </div>
       </section>

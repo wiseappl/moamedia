@@ -11,7 +11,7 @@ MOAMEDIA's multilingual company website and the HoverCat Android product landing
 | 日本語 | `/ja/` | `/hovercat/ja/` |
 | Español | `/es/` | `/hovercat/es/` |
 
-The company homepage introduces MOAMEDIA and its products. HoverCat's detailed launch page has setup guidance, app screenshots, the translation sequence, and its planned 2026-12-20 launch date. ClearClip is not promoted on the company homepage; its existing app and privacy-policy URLs remain available.
+The company homepage introduces MOAMEDIA and its products. HoverCat's detailed launch page has setup guidance, app screenshots, the translation sequence, and its planned 2026-12-26 launch date. ClearClip is not promoted on the company homepage; its existing app and privacy-policy URLs remain available.
 
 Shared styles and assets live in `assets/`. Public contact: `imoamedia@gmail.com`.
 
